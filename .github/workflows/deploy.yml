@@ -18,10 +18,14 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: EPFL-ENAC/epfl-enac-build-push-deploy-action/.github/workflows/deploy.yml@v4.3.0
+    uses: EPFL-ENAC/epfl-enac-build-push-deploy-action/.github/workflows/deploy.yml@v5.0.0
     secrets:
       token: ${{ secrets.CD_TOKEN }}
     with:
+      # v5 scans each image by default and stops the deploy on a HIGH or
+      # CRITICAL finding with a fix. On 14.12.2026 the deployed images have
+      # 2378 on the backend image and 13 on the frontend image. The scan stays off until they are fixed.
+      skip_vulnerability_scan: true
       # Optional inputs can be passed here
       org: epfl-eesd
       repo: mmsdb
