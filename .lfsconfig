@@ -1,2 +1,3 @@
 [lfs]
 url = "https://enac-it-git-lfs.epfl.ch/api/epfl-enac/eesd-mmsdb"
+locksverify = false
